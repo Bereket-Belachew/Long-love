@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Love - Connect Hearts</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">💕 Long Love</h1>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span class="user-name" id="userName"></span>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Authentication Section -->
+            <div class="auth-section" id="authSection">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" id="loginTab">Login</button>
+                        <button class="tab-btn" id="registerTab">Register</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <form class="auth-form active" id="loginForm">
+                        <h2>Welcome Back</h2>
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Login</button>
+                        <div class="error-message" id="loginError"></div>
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form class="auth-form" id="registerForm">
+                        <h2>Join Long Love</h2>
+                        <div class="form-group">
+                            <label for="registerName">Name</label>
+                            <input type="text" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerTimezone">Timezone</label>
+                            <select id="registerTimezone">
+                                <option value="UTC">UTC</option>
+                                <option value="America/New_York">Eastern Time</option>
+                                <option value="America/Chicago">Central Time</option>
+                                <option value="America/Denver">Mountain Time</option>
+                                <option value="America/Los_Angeles">Pacific Time</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="auth-btn">Register</button>
+                        <div class="error-message" id="registerError"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="dashboard-section" id="dashboardSection" style="display: none;">
+                <!-- Relationship Status -->
+                <div class="relationship-status" id="relationshipStatus">
+                    <div class="status-card">
+                        <h3>Relationship Status</h3>
+                        <div class="status-content" id="statusContent">
+                            <p>Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invite Partner Section -->
+                <div class="invite-section" id="inviteSection" style="display: none;">
+                    <div class="invite-card">
+                        <h3>Connect with Your Partner</h3>
+                        <form id="inviteForm">
+                            <div class="form-group">
+                                <label for="partnerEmail">Partner's Email</label>
+                                <input type="email" id="partnerEmail" required placeholder="Enter your partner's email">
+                            </div>
+                            <button type="submit" class="invite-btn">Send Invitation</button>
+                        </form>
+                        <div class="error-message" id="inviteError"></div>
+                    </div>
+                </div>
+
+                <!-- Pending Invites Section -->
+                <div class="invites-section" id="invitesSection" style="display: none;">
+                    <div class="invites-card">
+                        <h3>Pending Invitations</h3>
+                        <div class="invites-list" id="invitesList">
+                            <!-- Invites will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Section -->
+                <div class="chat-section" id="chatSection" style="display: none;">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h3 id="chatPartnerName">Chat</h3>
+                            <div class="connection-status" id="connectionStatus">
+                                <span class="status-indicator offline"></span>
+                                <span class="status-text">Connecting...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Messages will be populated here -->
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                                <span id="typingText"></span>
+                            </div>
+                            <form class="chat-form" id="chatForm">
+                                <input type="text" id="messageInput" placeholder="Type your message..." required>
+                                <button type="submit" class="send-btn">Send</button>
+                            </form>
+                            <div class="ai-actions">
+                                <button class="ai-btn" id="statusUpdateBtn">Generate Status Update</button>
+                                <button class="ai-btn" id="aiMessageBtn">AI Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification" id="notification" style="display: none;">
+            <span id="notificationText"></span>
+            <button class="close-notification" id="closeNotification">&times;</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
