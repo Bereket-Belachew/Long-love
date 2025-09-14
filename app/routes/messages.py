@@ -164,7 +164,8 @@ async def generate_ai_message(
                 "sender_id": created_message.sender_id,
                 "receiver_id": created_message.receiver_id,
                 "message_type": created_message.message_type,
-                "created_at": created_message.created_at.isoformat(),
+                "created_at": created_message.timestamp.isoformat(),
+                "timestamp": created_message.timestamp.isoformat(),
                 "sender_name": current_user.name,
                 "ai_generated": True
             },
@@ -226,7 +227,8 @@ async def generate_status_update(
                 "sender_id": created_message.sender_id,
                 "receiver_id": created_message.receiver_id,
                 "message_type": created_message.message_type,
-                "created_at": created_message.created_at.isoformat(),
+                "created_at": created_message.timestamp.isoformat(),
+                "timestamp": created_message.timestamp.isoformat(),
                 "sender_name": current_user.name,
                 "ai_generated": True
             },
